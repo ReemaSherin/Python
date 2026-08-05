@@ -446,3 +446,260 @@
 # registration("harshitha", "Hello@123", 16)
 # registration("Priyamani", "Pass#456", 22)
 
+# Password validator
+# def validation(func):
+#     def inner(*args):
+#         # print(args)
+#         # l = []
+#         # for i in args:
+#         #     if isinstance(i,int):
+#         #         l.append(i)
+#         # l = tuple(l)
+
+#         l = tuple(filter(lambda x: isinstance(x,int),args))
+#         return func(*l)
+#     return inner
+# @validation
+# def just(*args):
+#     print(f"args: {args}")
+#     return sum(args)
+# print(just(1,2,3,'66',[45],123,'78'))
+# def password_validator(func):
+#     def inner(psd:str):
+#         sp = ['@','*','!','#','$','%','&','_','-','=','+','/']
+#         if len(psd)>=8:
+#             up = list(filter(lambda x: x.isupper(),psd))
+#             sc = list(filter(lambda x:x in sp, psd))
+#             dg = list(filter(lambda x: x.isdigit(),psd))
+#             print(up,sc,dg,sep='\n')
+#             if up and sc and dg:
+#                 print("Strong Password")
+#                 func(psd)
+#             else:
+#                 print("Weak Password")
+#         else:
+#             print("password must contain 8 characters")
+#     return inner
+# @password_validator
+# def password(ps):
+#     print(f"password {ps} is accepted")
+# password("23456fghbnkH")
+# password("765FHGDk#$")
+# @register
+# def registration(us,psd,age):
+#     pass
+--------------------
+# def register(func):
+#     uns = []
+#     def inner(us,psd,age):
+#         nonlocal uns
+#         if us not in uns:
+#             sp = ['@', '*', '!', '#', '$', '%', '&', '_', '-', '=', '+', '/']
+#             if len(psd) >= 8:
+#                 up = list(filter(lambda x: x.isupper(), psd))
+#                 sc = list(filter(lambda x: x in sp, psd))
+#                 dg = list(filter(lambda x: x.isdigit(), psd))
+#                 print(up, sc, dg, sep='\n')
+#                 if up and sc and dg:
+#                     print("Strong Password")
+#                     if age >= 18:
+#                         func(us,psd,age)
+#                         uns.append(us)
+#                     else:
+#                         print("Age must be >= 18")
+#                 else:
+#                     print("Weak Password")
+#             else:
+#                 print("password must contain 8 characters")
+#         else:
+#             print("User name already exists")
+#     return inner
+# @register
+# def registration(us,psd,age):
+#     print(f"{us}'s Registration Successful")
+# registration("cherry","CG4576#@$",19)
+# registration("cherry","CG4576#@$",19)
+# import functools
+# def Dec(func):
+#     @functools.wraps(func)
+#     def inner(x,y):
+#         return func(x,y)
+#     return inner
+# @Dec
+# def ann(x:str,y:str) -> list:
+#     """Just a doc"""
+#     print(x+y)
+#     return [x,y]
+# print(ann.__name__)
+# print(ann.__doc__)
+# print(ann.__annotations__)
+------------- Closures -----------------------
+# def adding(x:str,y:str) -> str:
+#     return x+y
+
+# list, tuple, str, dict, int, float, bool
+
+# print(adding("asd","asd"))
+# print(adding.__annotations__)
+
+# def add(x,y):
+#     return x+y
+# print(add.__name__)
+# print(add)
+
+# a = add
+# print(add(10,20))
+# print(a(10,20))
+
+# def fun4():
+#     def fun5():
+#         print("Hello")
+#     return fun5
+
+# fun = fun4() # fun = fun5
+# fun()
+
+# def fun6():
+#     def inner(name):
+#         print(f"Hello {name}")
+#     return inner
+
+# l = fun6()
+# l("Prabhas")
+
+
+# def dec(x):
+#     def inner(y):
+#         print(x+y)
+#         return y
+#     return inner
+
+# k = dec(50)
+# print(k(30))
+# print(k.__closure__)
+# print(k.__closure__[0].cell_contents)
+# k.__closure__[0].cell_contents = 100
+# print(k.__closure__[0].cell_contents)
+# print(k(30))
+-------------- Methods ----------------
+# PDF-6
+# class Book:
+#     total=0
+#     def __init__(self,t,a):
+#         self.title=t
+#         self.author=a
+#         Book.total+=1
+#     @classmethod
+#     def from_string(cls,book_str):
+#         t,a=book_str.split()
+#         if cls.is_valid(t):
+#             b=Book(t,A)
+#             return b
+#         else:
+#             print("Invalid title")
+#     @staticmethod
+#     def is_valid(t):
+#         return len(t)>3
+
+
+# PDF-8
+# class course:
+#     total=0
+#     def __init__(self,sn):
+#         self.studentname=sn
+#     def enroll(self):
+#         course.total+=1
+#     @classmethod
+#     def show_total(cls,b):
+#         print(cls.total)
+#     @staticmethod
+#     def is_eligible(age):
+#         if(age>=18):
+#             return True
+#         else:
+#             return False
+    
+# PDF-9
+# class BankAccount:
+#     bank_name = "SBI"
+#     def __init__(self, h, b):
+#         self.holder = h
+#         self.balance = b
+#     def deposit(self, amount):
+#         if BankAccount.validate_amount(amount):
+#             self.balance += amount
+#             print("Amount Deposited:", amount)
+#             print("Balance:", self.balance)
+#         else:
+#             print("Invalid Amount")
+#     @classmethod
+#     def change_bank_name(cls, new_name):
+#         cls.bank_name = new_name
+#         print("Bank Name:", cls.bank_name)
+#     @staticmethod
+#     def validate_amount(amount):
+#         return amount > 0
+# a1 = BankAccount("Reshe", 5000)
+# a1.deposit(1000)             
+# print(BankAccount.bank_name) 
+# BankAccount.change_bank_name("HDFC")
+# print(BankAccount.bank_name) # HDFC
+# print(BankAccount.validate_amount(500))   
+# print(BankAccount.validate_amount(-100))
+
+#PDF
+# class HotelRoom:
+#     base_price = 2000
+#     def __init__(self, room_number, nights_booked, guest_name):
+#         self.room_number = room_number
+#         self.nights_booked = nights_booked
+#         self.guest_name = guest_name
+#     def calculate_bill(self):
+#         return self.nights_booked * HotelRoom.base_price
+#     @classmethod
+#     def update_base_price(cls, new_price):
+#         cls.base_price = new_price
+#     @staticmethod
+#     def valid_nights(nights):
+#         return isinstance(nights, int) and nights > 0
+# room1 = HotelRoom(101, 3, "Reshe")
+# room2 = HotelRoom(102, 5, "Rahul")
+# print("Base Price per Night:", HotelRoom.base_price)
+# print("\nRoom 1")
+# print("Room Number:", room1.room_number)
+# print("Guest Name:", room1.guest_name)
+# print("Nights Booked:", room1.nights_booked)
+# print("Total Bill:", room1.calculate_bill())
+# print("\nRoom 2")
+# print("Room Number:", room2.room_number)
+# print("Guest Name:", room2.guest_name)
+# print("Nights Booked:", room2.nights_booked)
+# print("Total Bill:", room2.calculate_bill())
+# HotelRoom.update_base_price(2500)
+# print("\nAfter Updating Base Price")
+# print("New Base Price:", HotelRoom.base_price)
+# print("Room 1 Updated Bill:", room1.calculate_bill())
+# print("Room 2 Updated Bill:", room2.calculate_bill())
+# print("\nValidation")
+# print("4 Nights:", HotelRoom.valid_nights(4))
+# print("-2 Nights:", HotelRoom.valid_nights(-2))
+# print("3.5 Nights:", HotelRoom.valid_nights(3.5))
+
+#PDF
+# class Theatre:
+#     def __init__(self,m,t):
+#         self.movie=m
+#         self.ticket=t
+#         self.tickets_booked=0
+#     def booking(self,t):
+#         self.tickets_booked+=t
+#     def __str__(self):
+#         k= f"Movie : {self.movie}"
+#         g=f"Tickets : {self.tickets_booked}"
+#         return k,g
+# t1=Theatre("The Atmos",22)
+# t2=Theatre("Lenin",3)
+# print(t1)
+# print(t2)
+# l=[t1,t2]
+# print(l)
