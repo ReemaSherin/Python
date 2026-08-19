@@ -5,7 +5,7 @@
 def fun(x):
     for i in range(1,x+1):
         yield i
-n=5
+n=int(input())
 for num in fun(n):
     print(num)
 
@@ -15,7 +15,7 @@ def fun(x):
     for i in range(1,x+1):
         if (i%2==0):
             yield i
-n=5
+n=int(input())
 for num in fun(n):
     print(num)
 
@@ -73,7 +73,7 @@ def fun(x):
         dig=x%10
         x//=10
         yield dig
-n=1234
+n=int(ipput())
 for num in fun(n):
     print(num,end=" ")
 
@@ -84,6 +84,6 @@ def fun(x):
     for num in x:
         t+=num
         yield t
-n=([1,2,3])
+n=list(map(int,input().split()))
 for num in fun(n):
     print(num,end=" ")
